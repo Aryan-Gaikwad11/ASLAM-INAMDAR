@@ -1,0 +1,1194 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+  --bg: #0b0d10;
+  --panel: #14181d;
+  --panel2: #1b2027;
+  --orange: #f47721;
+  --orange2: #ff9b42;
+  --text: #f5f5f2;
+  --muted: #aab0b8;
+  --line: #2b3139;
+  --max: 1160px;
+
+  --radius: 14px;
+  --transition: all .3s ease;
+  --shadow: 0 12px 35px rgba(0,0,0,.28);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--orange);
+  color: #111;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.wrap {
+  width: min(var(--max), calc(100% - 40px));
+  margin: auto;
+}
+
+/* =========================================
+   2. SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--orange);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--orange2);
+}
+
+/* =========================================
+   3. TOP LINE
+========================================= */
+
+.topline {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--orange),
+    #ffbd72,
+    var(--orange)
+  );
+}
+
+/* =========================================
+   4. HEADER AND NAVIGATION
+========================================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(11,13,16,.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: #111;
+  border-radius: 10px;
+  font-size: 22px;
+  transform: skew(-8deg);
+  box-shadow: 0 5px 18px rgba(244,119,33,.25);
+}
+
+.brand small {
+  display: block;
+  font: 700 9px 'Inter', sans-serif;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.links a {
+  position: relative;
+  font-size: 12px;
+  font-weight: 700;
+  color: #c5c9ce;
+  padding: 10px 0;
+}
+
+.links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  width: 0;
+  height: 2px;
+  background: var(--orange);
+  transition: var(--transition);
+}
+
+.links a:hover::after,
+.links a.active::after {
+  width: 100%;
+}
+
+.links a:hover,
+.links a.active {
+  color: var(--orange2);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.menu-label {
+  display: none;
+  color: var(--orange);
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* =========================================
+   5. HERO SECTION
+========================================= */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(
+      ellipse at 78% 45%,
+      rgba(244,119,33,.22),
+      transparent 35%
+    ),
+    linear-gradient(
+      115deg,
+      #101419 0%,
+      #0b0d10 58%,
+      #20140e 100%
+    );
+  border-bottom: 1px solid var(--line);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -5%;
+  top: 0;
+  width: 55%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 42px,
+    rgba(255,255,255,.025) 43px 45px
+  );
+  transform: skewX(-12deg);
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 45px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  padding: 85px 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--orange2);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  font: 900 clamp(56px, 9vw, 108px)/.92
+    'Barlow Condensed', sans-serif;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  margin: 18px 0 22px;
+}
+
+.hero h1 span {
+  color: var(--orange);
+}
+
+.lead {
+  max-width: 560px;
+  color: #c2c7ce;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   6. BUTTONS
+========================================= */
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border-radius: 8px;
+  background: var(--orange);
+  color: #111;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  border: 1px solid var(--orange);
+  transition: var(--transition);
+}
+
+.btn:hover {
+  background: var(--orange2);
+  border-color: var(--orange2);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(244,119,33,.22);
+}
+
+.btn:focus-visible,
+a:focus-visible,
+.menu-label:focus-visible {
+  outline: 2px solid var(--orange2);
+  outline-offset: 4px;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: #555;
+}
+
+.btn.ghost:hover {
+  background: var(--orange);
+  color: #111;
+  border-color: var(--orange);
+}
+
+/* =========================================
+   7. ATHLETE IMAGE AREA
+========================================= */
+
+.athlete-art {
+  min-height: 420px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.art-ring {
+  position: absolute;
+  width: min(390px, 90%);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,155,66,.45);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 24px rgba(244,119,33,.04),
+    0 0 0 58px rgba(244,119,33,.025);
+}
+
+.art-card {
+  position: relative;
+  width: min(350px, 90%);
+  height: 390px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 18px;
+  background: linear-gradient(
+    150deg,
+    rgba(244,119,33,.34),
+    rgba(24,29,35,.9) 48%,
+    rgba(8,10,13,.95)
+  );
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.art-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 55px rgba(244,119,33,.12);
+}
+
+.art-card::before {
+  content: "AI";
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font: 900 100px 'Barlow Condensed';
+  color: rgba(255,255,255,.06);
+}
+
+.silhouette {
+  width: 75%;
+  height: 90%;
+  background: linear-gradient(
+    160deg,
+    #ffb36e,
+    #c84e0a 55%,
+    #642a12
+  );
+  clip-path: polygon(
+    43% 0, 58% 2%, 66% 14%, 64% 24%,
+    80% 30%, 95% 51%, 100% 100%,
+    0 100%, 7% 54%, 26% 31%, 36% 25%, 34% 14%
+  );
+  filter: drop-shadow(0 0 30px rgba(244,119,33,.28));
+}
+
+.aslam-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: inherit;
+}
+
+.art-caption {
+  position: absolute;
+  z-index: 2;
+  left: 20px;
+  bottom: 20px;
+  background: rgba(0,0,0,.82);
+  padding: 12px 16px;
+  border-radius: 7px;
+  font: 800 12px 'Inter', sans-serif;
+  letter-spacing: 2px;
+  color: #fff;
+  border-left: 3px solid var(--orange);
+}
+
+/* =========================================
+   8. STATS SECTION
+========================================= */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: -36px;
+  position: relative;
+  z-index: 2;
+}
+
+.stat {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--orange);
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+.stat:hover {
+  transform: translateY(-6px);
+  border-color: var(--orange);
+  box-shadow: var(--shadow);
+}
+
+.stat strong {
+  display: block;
+  font: 900 38px 'Barlow Condensed';
+  color: var(--orange2);
+}
+
+.stat span {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   9. GENERAL SECTIONS
+========================================= */
+
+.section {
+  padding: 90px 0;
+}
+
+.section.alt {
+  background: #101419;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 38px;
+}
+
+.section h2,
+.page-hero h1 {
+  font: 900 clamp(36px, 5vw, 58px)/1
+    'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  margin: 8px 0 15px;
+}
+
+.section-head p {
+  max-width: 510px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* =========================================
+   10. CARDS AND GRID
+========================================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(244,119,33,.65);
+  box-shadow: var(--shadow);
+  background: var(--panel2);
+}
+
+.card .num {
+  font: 900 42px 'Barlow Condensed';
+  color: var(--orange);
+}
+
+.card h3 {
+  font: 800 24px 'Barlow Condensed';
+  text-transform: uppercase;
+  margin: 10px 0;
+}
+
+.card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.8;
+}
+
+.tag {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 5px;
+  background: rgba(244,119,33,.12);
+  color: var(--orange2);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   11. SPLIT AND QUOTE
+========================================= */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.quote {
+  font: 700 27px/1.4 'Barlow Condensed';
+  border-left: 4px solid var(--orange);
+  padding: 8px 0 8px 22px;
+  margin: 25px 0;
+  color: var(--text);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* =========================================
+   12. INNER PAGE HERO
+========================================= */
+
+.page-hero {
+  padding: 85px 0 65px;
+  background:
+    radial-gradient(
+      ellipse at 85% 30%,
+      rgba(244,119,33,.18),
+      transparent 35%
+    ),
+    #101419;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-hero h1 {
+  font-size: clamp(48px, 7vw, 76px);
+  max-width: 850px;
+}
+
+.page-hero p {
+  max-width: 720px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.crumb {
+  font-size: 10px;
+  color: var(--orange2);
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   13. TIMELINE
+========================================= */
+
+.timeline {
+  border-left: 2px solid #3c4148;
+  margin: 30px 0 0 8px;
+  padding-left: 30px;
+}
+
+.event {
+  position: relative;
+  padding: 0 0 35px;
+}
+
+.event::before {
+  content: "";
+  position: absolute;
+  left: -38px;
+  top: 6px;
+  width: 13px;
+  height: 13px;
+  background: var(--orange);
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(244,119,33,.12);
+}
+
+.event h3 {
+  font: 800 23px 'Barlow Condensed';
+  margin: 0 0 8px;
+}
+
+.event p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* =========================================
+   14. FEATURE BOX
+========================================= */
+
+.feature {
+  min-height: 190px;
+  background: linear-gradient(
+    120deg,
+    rgba(244,119,33,.17),
+    rgba(20,24,29,.95)
+  );
+  border: 1px solid #57341f;
+  border-radius: 14px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  transition: var(--transition);
+}
+
+.feature:hover {
+  border-color: var(--orange);
+  transform: translateY(-5px);
+}
+
+.feature strong {
+  font: 900 46px 'Barlow Condensed';
+  color: var(--orange2);
+}
+
+.feature span {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   15. PHOTO GRID
+========================================= */
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.photo {
+  min-height: 240px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    145deg,
+    rgba(244,119,33,.48),
+    #171c22 55%,
+    #090b0e
+  );
+  display: flex;
+  align-items: end;
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    130deg,
+    transparent 0 24px,
+    rgba(255,255,255,.035) 25px 27px
+  );
+}
+
+.photo:hover {
+  transform: translateY(-6px);
+  border-color: var(--orange);
+}
+
+.photo span {
+  position: relative;
+  font: 800 22px 'Barlow Condensed';
+  text-transform: uppercase;
+}
+
+/* =========================================
+   16. NOTICE AND LIST
+========================================= */
+
+.notice {
+  padding: 18px 22px;
+  border: 1px solid #67401f;
+  background: rgba(244,119,33,.08);
+  border-radius: 10px;
+  color: #e7c5a8;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.list {
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.list li {
+  margin: 10px 0;
+  padding-left: 5px;
+}
+
+/* =========================================
+   17. GALLERY
+========================================= */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 22px;
+}
+
+.gallery-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.gallery-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--orange);
+  box-shadow: var(--shadow);
+}
+
+.gallery-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.gallery-card a {
+  display: block;
+  overflow: hidden;
+}
+
+.gallery-card a:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-caption {
+  padding: 18px;
+}
+
+.gallery-caption h3 {
+  margin: 0 0 7px;
+  color: var(--orange2);
+  font: 800 23px 'Barlow Condensed';
+  text-transform: uppercase;
+}
+
+.gallery-caption p,
+.gallery-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.8;
+}
+
+.gallery-note {
+  margin-top: 24px;
+}
+
+/* =========================================
+   18. CONTACT SECTION
+========================================= */
+
+.contact-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.contact-item {
+  padding: 25px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+.contact-item:hover {
+  border-color: var(--orange);
+  transform: translateY(-4px);
+}
+
+.contact-item b {
+  display: block;
+  color: var(--orange2);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.contact-item span {
+  font-size: 14px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   19. FOOTER
+========================================= */
+
+.footer {
+  padding: 45px 0;
+  border-top: 1px solid var(--line);
+  background: #080a0d;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.footer p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 8px 0;
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.footer-links a:hover {
+  color: var(--orange2);
+}
+
+.source-list a {
+  color: var(--orange2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* =========================================
+   20. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .links {
+    gap: 14px;
+  }
+
+  .links a {
+    font-size: 11px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr .85fr;
+    gap: 25px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .stats {
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   21. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .wrap {
+    width: min(var(--max), calc(100% - 28px));
+  }
+
+  .nav {
+    min-height: 68px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-size: 24px;
+  }
+
+  .menu-label {
+    display: block;
+    cursor: pointer;
+  }
+
+  .links {
+    display: none;
+    width: 100%;
+    padding: 0 0 16px;
+    gap: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .links a {
+    padding: 12px 5px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+  }
+
+  .links a::after {
+    display: none;
+  }
+
+  .menu-toggle:checked ~ .links {
+    display: flex;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    padding: 60px 0 70px;
+    gap: 30px;
+  }
+
+  .hero h1 {
+    font-size: clamp(52px, 13vw, 78px);
+  }
+
+  .lead {
+    font-size: 14px;
+  }
+
+  .athlete-art {
+    min-height: 300px;
+  }
+
+  .art-card {
+    height: 290px;
+    width: 250px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: -22px;
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 18px;
+  }
+
+  .stat strong {
+    font-size: 30px;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-head {
+    display: block;
+    margin-bottom: 25px;
+  }
+
+  .section-head p {
+    margin-top: 10px;
+  }
+
+  .grid,
+  .split,
+  .photo-grid,
+  .contact-box {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    gap: 15px;
+  }
+
+  .card {
+    padding: 23px;
+  }
+
+  .page-hero {
+    padding: 60px 0 45px;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(42px, 11vw, 58px);
+  }
+
+  .page-hero p {
+    font-size: 14px;
+  }
+
+  .feature {
+    min-height: 155px;
+    padding: 24px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 13px;
+  }
+
+  .gallery-caption {
+    padding: 13px;
+  }
+
+  .gallery-caption h3 {
+    font-size: 19px;
+  }
+
+  .gallery-caption p {
+    font-size: 12px;
+  }
+
+  .footer-inner {
+    display: block;
+  }
+
+  .footer-links {
+    margin-top: 18px;
+  }
+
+}
+
+/* =========================================
+   22. SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .hero h1 {
+    font-size: 50px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .actions {
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 12px 16px;
+    font-size: 10px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-card img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .section h2 {
+    font-size: 38px;
+  }
+
+  .quote {
+    font-size: 23px;
+  }
+
+  .art-card {
+    width: 230px;
+    height: 270px;
+  }
+
+  .footer {
+    padding: 32px 0;
+  }
+
+}
+
+/* =========================================
+   23. ACCESSIBILITY AND MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+}
